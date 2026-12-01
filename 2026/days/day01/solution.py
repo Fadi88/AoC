@@ -5,6 +5,7 @@ Advent of Code 2026 - Day 1
 import os
 import time
 import functools
+import math
 from collections import Counter
 
 # pylint: disable=fixme
@@ -36,7 +37,7 @@ def timer(func):
     return wrapper
 
 
-def read_input() -> str:
+def read_input() -> list[int]:
     """Read and parse the input file."""
     input_path = os.path.join(os.path.dirname(__file__), "input.txt")
     with open(input_path, "r", encoding="utf-8") as f:
@@ -44,19 +45,17 @@ def read_input() -> str:
 
 
 @timer
-def part_1(data: str) -> int:
+def part_1(data: list[int]) -> int:
     """Calculate the solution for Part 1."""
     counts = Counter(data)
-    a, b, c = (i for i, _ in counts.most_common()[:3])
-    return a * b * c
+    return math.prod(i for i, _ in counts.most_common()[:3])
 
 
 @timer
-def part_2(data: str) -> int:
+def part_2(data: list[int]) -> int:
     """Calculate the solution for Part 2."""
     counts = Counter(data)
-    a, b, c = (i for i, _ in counts.most_common()[-3:])
-    return a * b * c
+    return math.prod(i for i, _ in counts.most_common()[-3:])
 
 
 def main():
