@@ -47,7 +47,7 @@ def read_input() -> str:
 def part_1(data: str) -> int:
     """Calculate the solution for Part 1."""
     counts = Counter(data)
-    a, b, c = (i for i, _ in counts.most_common(3))
+    a, b, c = (i for i, _ in counts.most_common()[:3])
     return a * b * c
 
 
