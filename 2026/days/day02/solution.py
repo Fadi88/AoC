@@ -5,8 +5,11 @@ Advent of Code 2026 - Day 2
 import os
 import time
 import functools
+from collections import Counter
 
 # pylint: disable=fixme
+
+COLORS = "roygbv"
 
 
 def timer(func):
@@ -45,15 +48,34 @@ def read_input() -> str:
 @timer
 def part_1(data: str) -> int:
     """Calculate the solution for Part 1."""
-    # TODO: Solve Part 1
-    return len(data)
+    cc = 0
+    s = 0
+    for ch in data:
+        nc = COLORS.index(ch)
+        delta = (nc - cc) % 6
+        s += delta if delta != 0 else 6
+        cc = nc
+    return s
 
 
 @timer
 def part_2(data: str) -> int:
     """Calculate the solution for Part 2."""
-    # TODO: Solve Part 2
-    return len(data)
+    moves = [
+        [(delta, COLORS[(cc + delta) % 6], (cc + delta) % 6) for delta in range(6, 0, -1)]
+        for cc in range(6)
+    ]
+    counts = Counter(data)
+    cc = 0
+    s = 0
+    for _ in range(counts.total()):
+        for delta, ch, nc in moves[cc]:
+            if counts[ch]:
+                counts[ch] -= 1
+                s += delta
+                cc = nc
+                break
+    return s
 
 
 def main():
