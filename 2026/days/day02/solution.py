@@ -61,19 +61,19 @@ def part_1(data: str) -> int:
 @timer
 def part_2(data: str) -> int:
     """Calculate the solution for Part 2."""
-    moves = [
-        [(delta, COLORS[(cc + delta) % 6], (cc + delta) % 6) for delta in range(6, 0, -1)]
-        for cc in range(6)
-    ]
+    moves = {
+        c: {COLORS[(i + delta) % 6]: delta for delta in range(6, 0, -1)}
+        for i, c in enumerate(COLORS)
+    }
     counts = Counter(data)
-    cc = 0
+    cc = "r"
     s = 0
-    for _ in range(counts.total()):
-        for delta, ch, nc in moves[cc]:
+    for _ in data:
+        for ch, delta in moves[cc].items():
             if counts[ch]:
                 counts[ch] -= 1
                 s += delta
-                cc = nc
+                cc = ch
                 break
     return s
 
