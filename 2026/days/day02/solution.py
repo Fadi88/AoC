@@ -80,6 +80,7 @@ def part_2(data: str) -> int:
 
 @timer
 def part_2_max(data: str) -> int:
+    """Calculate the solution for Part 2 without simulating."""
     k = max(-COLORS.index(ch) % 6 for ch in set(data))
     return 6 * len(data) - k
 
