@@ -68,7 +68,7 @@ def part_2(data: str) -> int:
     counts = Counter(data)
     cc = "r"
     s = 0
-    for _ in data:
+    for _ in range(len(data)):
         for ch, delta in moves[cc].items():
             if counts[ch]:
                 counts[ch] -= 1
@@ -78,11 +78,18 @@ def part_2(data: str) -> int:
     return s
 
 
+@timer
+def part_2_max(data: str) -> int:
+    k = max(-COLORS.index(ch) % 6 for ch in set(data))
+    return 6 * len(data) - k
+
+
 def main():
     """Execute the solution for both parts."""
     input_data = read_input()
     part_1(input_data)
     part_2(input_data)
+    part_2_max(input_data)
 
 
 if __name__ == "__main__":

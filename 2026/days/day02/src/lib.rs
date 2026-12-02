@@ -50,6 +50,12 @@ pub fn part_2(input: &str) -> Result<String> {
     Ok(s.to_string())
 }
 
+pub fn part_2_max(input: &str) -> Result<String> {
+    let data = parse(input)?;
+    let k = data.iter().map(|&ch| (6 - ch) % 6).max().unwrap_or(0);
+    Ok((6 * data.len() - k).to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -74,6 +80,7 @@ mod tests {
             ("roygbvroygbvroygbv", "103"),
         ] {
             assert_eq!(part_2(prog).unwrap(), expected, "{prog}");
+            assert_eq!(part_2_max(prog).unwrap(), expected, "{prog}");
         }
     }
 
@@ -85,5 +92,6 @@ mod tests {
     #[test]
     fn test_part_2() {
         assert_eq!(part_2(&input()).unwrap(), "6241");
+        assert_eq!(part_2_max(&input()).unwrap(), "6241");
     }
 }

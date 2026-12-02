@@ -1,5 +1,5 @@
 use anyhow::Result;
-use day02::{part_1, part_2};
+use day02::{part_1, part_2, part_2_max};
 use utils::run_part;
 
 fn main() -> Result<()> {
@@ -9,6 +9,7 @@ fn main() -> Result<()> {
 
     run_part("Part 1", || part_1(&input).unwrap());
     run_part("Part 2", || part_2(&input).unwrap());
+    run_part("Part 2 max", || part_2_max(&input).unwrap());
 
     Ok(())
 }
