@@ -2,9 +2,9 @@
 Advent of Code 2026 - Day XX
 """
 
+import functools
 import os
 import time
-import functools
 
 # pylint: disable=fixme
 
