@@ -6,7 +6,7 @@ import functools
 import os
 import time
 from collections import defaultdict
-from itertools import combinations
+from itertools import permutations
 
 Point = tuple[int, int]
 
@@ -53,13 +53,14 @@ def read_input() -> set[Point]:
 def part_1(trees: set[Point]) -> int:
     """Count grid-aligned squares with a tree at each of the four corners."""
     rows = defaultdict(list)
-    for x, y in sorted(trees):
+    for x, y in trees:
         rows[x].append(y)
 
     return sum(
         (x + right - left, left) in trees and (x + right - left, right) in trees
         for x, cols in rows.items()
-        for left, right in combinations(cols, 2)
+        for left, right in permutations(cols, 2)
+        if left < right
     )
 
 
@@ -67,9 +68,14 @@ def part_1(trees: set[Point]) -> int:
 def part_2(trees: set[Point]) -> int:
     """Count squares at any rotation with a tree at each of the four corners."""
     total = 0
-    for (x1, y1), (x2, y2) in combinations(sorted(trees), 2):
+    for (x1, y1), (x2, y2) in permutations(trees, 2):
         dx, dy = x2 - x1, y2 - y1
-        if dy > 0 and (x1 + dy, y1 - dx) in trees and (x2 + dy, y2 - dx) in trees:
+        if (
+            dx >= 0
+            and dy > 0
+            and (x1 + dy, y1 - dx) in trees
+            and (x2 + dy, y2 - dx) in trees
+        ):
             total += 1
     return total
 
