@@ -37,21 +37,16 @@ def timer(func):
     return wrapper
 
 
-def read_input() -> str:
-    """Read and parse the input file."""
+def read_input() -> set[Point]:
+    """Return the set of trees as (x, y) points, x being the row and y the column."""
     input_path = os.path.join(os.path.dirname(__file__), "input.txt")
     with open(input_path, "r", encoding="utf-8") as f:
-        return f.read().strip()
-
-
-def parse(data: str) -> set[Point]:
-    """Return the set of trees as (x, y) points, x being the row and y the column."""
-    return {
-        (x, y)
-        for x, line in enumerate(data.splitlines())
-        for y, ch in enumerate(line)
-        if ch == "#"
-    }
+        return {
+            (x, y)
+            for x, line in enumerate(f)
+            for y, ch in enumerate(line)
+            if ch == "#"
+        }
 
 
 @timer
@@ -81,7 +76,7 @@ def part_2(trees: set[Point]) -> int:
 
 def main():
     """Execute the solution for both parts."""
-    trees = parse(read_input())
+    trees = read_input()
     part_1(trees)
     part_2(trees)
 
