@@ -45,7 +45,7 @@ def read_input() -> list[str]:
 def min_period(barcode: str) -> int:
     """Smallest period where every position class mod p holds at most one known color."""
     for p in range(1, len(barcode)):
-        if all(len(set(barcode[k::p]) - {"?"}) <= 1 for k in range(p)):
+        if all(len(set(barcode[k::p]) - {"?"}) in {0, 1} for k in range(p)):
             return p
     return len(barcode)
 
