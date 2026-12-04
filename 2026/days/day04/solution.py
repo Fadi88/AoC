@@ -35,32 +35,38 @@ def timer(func):
     return wrapper
 
 
-def read_input() -> str:
-    """Read and parse the input file."""
+def read_input() -> list[str]:
+    """Return the list of barcodes, one per line."""
     input_path = os.path.join(os.path.dirname(__file__), "input.txt")
     with open(input_path, "r", encoding="utf-8") as f:
-        return f.read().strip()
+        return f.read().split()
+
+
+def min_period(barcode: str) -> int:
+    """Smallest period where every position class mod p holds at most one known color."""
+    for p in range(1, len(barcode)):
+        if all(len(set(barcode[k::p]) - {"?"}) <= 1 for k in range(p)):
+            return p
+    return len(barcode)
 
 
 @timer
-def part_1(data: str) -> int:
-    """Calculate the solution for Part 1."""
-    # TODO: Solve Part 1
-    return len(data)
+def part_1(barcodes: list[str]) -> int:
+    """Total the fewest instructions needed to reprint every barcode."""
+    return sum(map(min_period, barcodes))
 
 
 @timer
-def part_2(data: str) -> int:
-    """Calculate the solution for Part 2."""
-    # TODO: Solve Part 2
-    return len(data)
+def part_2(barcodes: list[str]) -> int:
+    """Fewest instructions to reprint all lines joined into one barcode."""
+    return min_period("".join(barcodes))
 
 
 def main():
     """Execute the solution for both parts."""
-    input_data = read_input()
-    part_1(input_data)
-    part_2(input_data)
+    barcodes = read_input()
+    part_1(barcodes)
+    part_2(barcodes)
 
 
 if __name__ == "__main__":
