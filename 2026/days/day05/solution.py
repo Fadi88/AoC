@@ -59,13 +59,18 @@ def press(v: int, b: str) -> int:
 
 
 def reach(btns: list[str], steps=math.inf, limit=math.inf) -> set[int]:
-    """Breadth-first search over values from 0, bounded by step count and value limit."""
+    """BFS"""
     seen, new = {0}, {0}
     while new and steps > 0:
         steps -= 1
-        nxt = {press(v, b) for v in new for b in btns}
-        new = {n for n in nxt if n <= limit} - seen
-        seen |= new
+        nxt = set()
+        for v in new:
+            for b in btns:
+                n = press(v, b)
+                if n <= limit and n not in seen:
+                    seen.add(n)
+                    nxt.add(n)
+        new = nxt
     return seen
 
 
