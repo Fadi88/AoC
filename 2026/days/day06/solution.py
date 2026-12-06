@@ -97,10 +97,10 @@ def part_1(graph: dict[int, set[int]]) -> int:
 def matmul(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
     """Matmul."""
     out = [[0] * len(b[0]) for _ in a]
-    for i in range(len(a)):
-        for j in range(len(b[0])):
-            for k in range(len(b)):
-                out[i][j] += a[i][k] * b[k][j]
+    for i, row in enumerate(a):
+        for k, b_row in enumerate(b):
+            for j, val in enumerate(b_row):
+                out[i][j] += row[k] * val
     return out
 
 
