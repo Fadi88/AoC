@@ -1,10 +1,12 @@
 """Day 6."""
 
 import functools
+import heapq
+import math
 import os
 import time
-import math
 from collections import defaultdict, deque
+
 
 def timer(func):
     """Timer."""
@@ -80,18 +82,17 @@ def bfs(graph: dict[int, set[int]], start: int) -> dict[int, int]:
 def part_1(graph: dict[int, set[int]]) -> int:
     """Part 1."""
     degree = {n: len(adj) for n, adj in graph.items()}
-    layer = [n for n in graph if degree[n] < 4]
-    seen = set(layer)
-    while len(layer) > 1:
-        next_layer = []
-        for n in layer:
-            for m in graph[n]:
-                degree[m] -= 1
-                if m not in seen and degree[m] < 4:
-                    seen.add(m)
-                    next_layer.append(m)
-        layer = next_layer
-    return layer[0]
+    heap = [(0, n) for n in graph if degree[n] < 4]
+    heapq.heapify(heap)
+    seen = {n for _, n in heap}
+    while heap:
+        layer, n = heapq.heappop(heap)
+        for m in graph[n]:
+            degree[m] -= 1
+            if m not in seen and degree[m] < 4:
+                seen.add(m)
+                heapq.heappush(heap, (layer + 1, m))
+    return n
 
 
 def matmul(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
