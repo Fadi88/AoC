@@ -1,7 +1,6 @@
 """Day 6."""
 
 import functools
-import heapq
 import math
 import os
 import time
@@ -34,17 +33,22 @@ def timer(func):
     return wrapper
 
 
-def read_input(path: str | None = None) -> dict[int, set[int]]:
+def read_input(path: str | None = None) -> tuple[dict[int, set[int]], dict[int, int]]:
     """Read input."""
     path = path or os.path.join(os.path.dirname(__file__), "input.txt")
     graph: dict[int, set[int]] = defaultdict(set)
+    degree: dict[int, int] = defaultdict(int)
     with open(path, "r", encoding="utf-8") as f:
         for line in f.read().strip().splitlines():
             node, rest = line.split("-")
+            a = int(node)
             for other in rest.split(","):
-                graph[int(node)].add(int(other))
-                graph[int(other)].add(int(node))
-    return graph
+                b = int(other)
+                graph[a].add(b)
+                graph[b].add(a)
+                degree[a] += 1
+                degree[b] += 1
+    return graph, degree
 
 
 def build_grid(graph: dict[int, set[int]]) -> list[list[int]]:
@@ -79,20 +83,16 @@ def bfs(graph: dict[int, set[int]], start: int) -> dict[int, int]:
 
 
 @timer
-def part_1(graph: dict[int, set[int]]) -> int:
+def part_1(graph: dict[int, set[int]], degree: dict[int, int]) -> int:
     """Part 1."""
-    degree = {n: len(adj) for n, adj in graph.items()}
-    heap = [(0, n) for n in graph if degree[n] < 4]
-    heapq.heapify(heap)
-    seen = {n for _, n in heap}
-    while heap:
-        layer, n = heapq.heappop(heap)
-        for m in graph[n]:
-            degree[m] -= 1
-            if m not in seen and degree[m] < 4:
-                seen.add(m)
-                heapq.heappush(heap, (layer + 1, m))
-    return n
+    alive = set(graph)
+    while len(alive) > 1:
+        ring = {n for n in alive if degree[n] <= 3}
+        alive -= ring
+        for n in ring:
+            for m in graph[n]:
+                degree[m] -= 1
+    return alive.pop()
 
 
 def matmul(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
@@ -155,8 +155,8 @@ def part_2(graph: dict[int, set[int]]) -> tuple[int, int]:
 
 def main():
     """Main."""
-    graph = read_input()
-    part_1(graph)
+    graph, degree = read_input()
+    part_1(graph, degree)
     part_2(graph)
 
 
