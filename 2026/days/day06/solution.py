@@ -104,30 +104,52 @@ def matmul(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
     return out
 
 
+def sub(u: tuple[int, int], v: tuple[int, int]) -> tuple[int, int]:
+    """u - v."""
+    return u[0] - v[0], u[1] - v[1]
+
+
+def add(u: tuple[int, int], v: tuple[int, int]) -> tuple[int, int]:
+    """u + v."""
+    return u[0] + v[0], u[1] + v[1]
+
+
+def columns(u: tuple[int, int], v: tuple[int, int]) -> list[list[int]]:
+    """[u | v]."""
+    return [[u[0], v[0]], [u[1], v[1]]]
+
+
+def apply(m: list[list[int]], v: tuple[int, int]) -> tuple[int, int]:
+    """m @ v."""
+    (x,), (y,) = matmul(m, [[v[0]], [v[1]]])
+    return x, y
+
+
+def right_divide(p: list[list[int]], q: list[list[int]]) -> list[list[int]]:
+    """p @ inv(q)."""
+    (a, b), (c, d) = q
+    det = a * d - b * c
+    adj = [[d, -b], [-c, a]]
+    return [[v // det for v in row] for row in matmul(p, adj)]
+
+
 @timer
 def part_2(graph: dict[int, set[int]]) -> tuple[int, int]:
     """Part 2."""
     grid = build_grid(graph)
     pos = {n: (r, c) for r, row in enumerate(grid) for c, n in enumerate(row)}
+    q1, q2, q3 = pos[1], pos[2], pos[3]
+    p1, p2, p3 = (47, 30), (29, 59), (56, 35)
 
-    # p = R @ q + T
-    (r1, c1), (r2, c2), (r3, c3) = pos[1], pos[2], pos[3]
-    (x1, y1), (x2, y2), (x3, y3) = (47, 30), (29, 59), (56, 35)
-    # adj(Q), Q = [q2 - q1 | q3 - q1]
-    q_adj = [[c3 - c1, -(r3 - r1)], [-(c2 - c1), r2 - r1]]
-    # det(Q)
-    det = (r2 - r1) * (c3 - c1) - (r3 - r1) * (c2 - c1)
-    # P = [p2 - p1 | p3 - p1]
-    p = [[x2 - x1, x3 - x1], [y2 - y1, y3 - y1]]
-    # R = P @ adj(Q) / det(Q)
-    rot = [[v // det for v in row] for row in matmul(p, q_adj)]
+    # Q = [q2 - q1 | q3 - q1], P = [p2 - p1 | p3 - p1]
+    q = columns(sub(q2, q1), sub(q3, q1))
+    p = columns(sub(p2, p1), sub(p3, p1))
+    # R = P @ inv(Q)
+    rot = right_divide(p, q)
     # T = p1 - R @ q1
-    (a,), (b,) = matmul(rot, [[r1], [c1]])
-    trans = (x1 - a, y1 - b)
-
+    trans = sub(p1, apply(rot, q1))
     # p = R @ q + T
-    (x,), (y,) = matmul(rot, [[pos[2026][0]], [pos[2026][1]]])
-    return x + trans[0], y + trans[1]
+    return add(apply(rot, pos[2026]), trans)
 
 
 def main():
