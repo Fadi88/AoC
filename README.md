@@ -11,7 +11,7 @@ My solutions to [Advent of Code](https://adventofcode.com), mostly in Python and
 
 ## Contents
 - [Quick start](#quick-start)
-- [2025 progress](#2025-progress)
+- [2026 progress](#2026-progress)
 - [Past years](#past-years)
 - [License](#license)
 
@@ -24,26 +24,19 @@ To check that every day has a solution:
 python check.py
 ```
 
-## 2025 progress
+## 2026 progress
 
-Written in Rust and Python, aiming for fast, idiomatic solutions.
+Written in Python and Rust, aiming for fast, idiomatic solutions.
 
 | Day | Puzzle | Python | Rust |
 | :-: | :--- | :-: | :-: |
-| 01 | [Secret Entrance](https://adventofcode.com/2025/day/1) | [Solution](2025/days/day01/solution.py) <br> P1: 566µs<br> P2: 749µs | [Solution](2025/days/day01/src/lib.rs) <br> P1: 48µs<br> P2: 44µs |
-| 02 | [Gift Shop](https://adventofcode.com/2025/day/2) | [Solution](2025/days/day02/solution.py) <br> P1: 266.70ms<br> P2: 765.41ms<br> P3: 473.79ms | [Solution](2025/days/day02/src/lib.rs) <br> P1: 47.94ms<br> P2: 75.19ms |
-| 03 | [Lobby](https://adventofcode.com/2025/day/3) | [Solution](2025/days/day03/solution.py) <br> P1: 2.12ms<br> P2: 898µs | [Solution](2025/days/day03/src/lib.rs) <br> P1: 55µs<br> P2: 79µs |
-| 04 | [Printing Department](https://adventofcode.com/2025/day/4) | [Solution](2025/days/day04/solution.py) <br> P1: 9.17ms<br> P2: 249.90ms | [Solution](2025/days/day04/src/lib.rs) <br> P1: 1.30ms<br> P2: 28.08ms |
-| 05 | [Cafeteria](https://adventofcode.com/2025/day/5) | [Solution](2025/days/day05/solution.py) <br> P1: 587µs<br> P2: 109µs | [Solution](2025/days/day05/src/lib.rs) <br> P1: 55µs<br> P2: 32µs |
-| 06 | [Trash Compactor](https://adventofcode.com/2025/day/6) | [Solution](2025/days/day06/solution.py) <br> P1: 631µs<br> P2: 979µs | [Solution](2025/days/day06/src/lib.rs) <br> P1: 50µs<br> P2: 126µs |
-| 07 | [Laboratories](https://adventofcode.com/2025/day/7) | [Solution](2025/days/day07/solution.py) <br> P1: 1.00ms<br> P2: 1.57ms | [Solution](2025/days/day07/src/lib.rs) <br> P1: 38µs<br> P2: 35µs |
-| 08 | [Playground](https://adventofcode.com/2025/day/8) | [Solution](2025/days/day08/solution.py) <br> P1: 138.32ms<br> P2: 146.06ms | [Solution](2025/days/day08/src/lib.rs) <br> P1: 17.06ms<br> P2: 20.34ms |
-| 09 | [Movie Theater](https://adventofcode.com/2025/day/9) | [Solution](2025/days/day09/solution.py) <br> P1: 13.14ms<br> P2: 1.14s<br> P3: 241.31ms | [Solution](2025/days/day09/src/lib.rs) <br> P1: 88µs<br> P2: 3.50ms |
-| 10 | [Factory](https://adventofcode.com/2025/day/10) | [Solution](2025/days/day10/solution.py) <br> P1: 6.23ms<br> P2: 91.82ms | [Solution](2025/days/day10/src/lib.rs) <br> P1: 1.46ms<br> P2: 2.54ms |
-| 11 | [Reactor](https://adventofcode.com/2025/day/11) | [Solution](2025/days/day11/solution.py) <br> P1: 31µs<br> P2: 530µs | [Solution](2025/days/day11/src/lib.rs) <br> P1: 127µs<br> P2: 274µs |
-| 12 | [Christmas Tree Farm](https://adventofcode.com/2025/day/12) | [Solution](2025/days/day12/solution.py) <br> P1: 1.25ms | [Solution](2025/days/day12/src/lib.rs) <br> P1: 184µs |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Solution](2026/days/day01/solution.py) <br> P1: 245µs<br> P2: 120µs | [Solution](2026/days/day01/src/lib.rs) <br> P1: 67µs<br> P2: 66µs |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Solution](2026/days/day02/solution.py) <br> P1: 95µs<br> P2: 199µs<br> P3: 7µs | [Solution](2026/days/day02/src/lib.rs) <br> P1: 2µs<br> P2: 4µs |
+| 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Solution](2026/days/day03/solution.py) <br> P1: 1.79ms<br> P2: 242.17ms | [Solution](2026/days/day03/src/lib.rs) <br> P1: 396µs<br> P2: 26.47ms |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Solution](2026/days/day04/solution.py) <br> P1: 7.90ms<br> P2: 3.47ms | [Solution](2026/days/day04/src/lib.rs) <br> P1: 169µs<br> P2: 123µs |
+| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Solution](2026/days/day05/solution.py) <br> P1: 98µs<br> P2: 29.00ms | [Solution](2026/days/day05/src/lib.rs) <br> P1: 25µs<br> P2: 6.40ms |
 
-<!-- benchmark-env --> _Measured 2026-09-26 on 13th Gen Intel(R) Core(TM) i9-13900K, Windows 10.0.29671. Python 3.11.9: median of 5 runs. rustc 1.91.1: Criterion estimate (`cargo bench --bench bench`). Reproduce with `cd 2025 && python update_benchmarks.py --all`._
+<!-- benchmark-env --> _Measured 2026-12-06 on 13th Gen Intel(R) Core(TM) i9-13900K, Windows 10.0.29716. Python 3.11.9: median of 5 runs. rustc 1.91.1: Criterion estimate (`cargo bench --bench bench`). Reproduce with `python update_benchmarks.py --all`._
 
 ## Past years
 
@@ -51,8 +44,9 @@ I've done every year since 2015:
 
 | Year | Language(s) | Notes |
 | :---: | :--- | :--- |
+| [2025](2025/) | Python, Rust | First 12-day event. |
 | [2024](2024/) | Python, Rust | |
-| [2023](2023/) | Python, Rust | Rust for 6 of the days. |
+| [2023](2023/) | Python, Rust | Rust for 13 of the days. |
 | [2022](2022/) | Python, Rust | |
 | [2021](2021/) | Python, Rust | First year trying Rust. |
 | [2020](2020/) | Python | |

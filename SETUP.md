@@ -66,7 +66,9 @@ cargo bench -p day01
 ```
 
 ### Updating the benchmark table
-Every number in the README table comes from `update_benchmarks.py`; don't edit them by hand. For each day it runs the Python solution 5 times and takes the median of each part, and runs `cargo bench --bench bench` for the Rust version (Criterion's estimate). Missing inputs are downloaded first.
+Every number in the README table comes from `update_benchmarks.py` in the repository root. It always benchmarks the newest year folder that has a `days/` directory; don't edit them by hand. For each day it runs the Python solution 5 times and takes the median of each part, and runs `cargo bench --bench bench` for the Rust version (Criterion's estimate). Missing inputs are downloaded first.
+
+Run it from the repository root:
 
 ```bash
 python update_benchmarks.py --all  # re-run every day (what the README shows)
@@ -131,7 +133,7 @@ CI runs the same check against every tracked file.
 
 2.  Get your session cookie. Log in to Advent of Code in your browser and copy the `session` cookie (F12 -> Application -> Cookies). Then either create a `.env` file in the `2025` directory containing `AOC_SESSION=your_copied_cookie_value`, or set `AOC_SESSION` as an environment variable.
 
-3.  `python3 new_day.py <day>` downloads `input.txt` for the new day, and `update_benchmarks.py` downloads any input that is missing.
+3.  `python3 new_day.py <day>` downloads `input.txt` for the new day, and `update_benchmarks.py` downloads any input that is missing. Both read `AOC_SESSION` from the `.env` file in the latest year's directory (e.g. `2026/.env`).
 
 ## Dev container
 

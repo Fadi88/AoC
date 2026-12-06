@@ -15,6 +15,33 @@ from datetime import date
 # Python timings are the median of this many runs; Rust uses Criterion's estimate.
 PYTHON_RUNS = 5
 ENV_MARKER = "<!-- benchmark-env -->"
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def latest_year():
+    """Returns the newest year folder that uses the days/ workspace layout."""
+    years = [
+        int(name)
+        for name in os.listdir(ROOT_DIR)
+        if name.isdigit() and os.path.isdir(os.path.join(ROOT_DIR, name, "days"))
+    ]
+    return max(years)
+
+
+YEAR = latest_year()
+
+
+def load_env():
+    """Loads AOC_SESSION from the latest year's .env file (shared with new_day.py)."""
+    env_path = os.path.join(ROOT_DIR, str(YEAR), ".env")
+    if not os.path.exists(env_path):
+        return
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip() and not line.startswith("#") and "=" in line:
+                key, val = line.strip().split("=", 1)
+                if key == "AOC_SESSION" and val.strip():
+                    os.environ["AOC_SESSION"] = val.strip()
 
 
 def strip_ansi(text):
@@ -23,7 +50,7 @@ def strip_ansi(text):
     return ansi_escape.sub("", text)
 
 
-def get_day_title(day_num, year=2025):
+def get_day_title(day_num, year=YEAR):
     """Fetches the puzzle title from adventofcode.com"""
     url = f"https://adventofcode.com/{year}/day/{day_num}"
     try:
@@ -199,7 +226,7 @@ def ensure_input(day_num, day_dir):
         # pylint: disable=import-outside-toplevel
         from aocd import get_data
 
-        data = get_data(day=day_num, year=2025)
+        data = get_data(day=day_num, year=YEAR)
         with open(input_path, "w", encoding="utf-8") as f:
             f.write(data)
         print("Downloaded input.txt")
@@ -254,7 +281,7 @@ def environment_line(command):
         f"{platform.system()} {platform.version()}. "
         f"Python {platform.python_version()}: median of {PYTHON_RUNS} runs. "
         f"{rustc_version()}: Criterion estimate (`cargo bench --bench bench`). "
-        f"Reproduce with `cd 2025 && {command}`._"
+        f"Reproduce with `{command}`._"
     )
 
 
@@ -265,8 +292,8 @@ def update_readme(rerun_days=None, command="python update_benchmarks.py --all"):
     re-benchmarked even if they already have a row in the table.
     """
     # pylint: disable=too-many-locals, too-many-branches, too-many-statements
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    readme_path = os.path.join(os.path.dirname(base_dir), "README.md")
+    base_dir = os.path.join(ROOT_DIR, str(YEAR))
+    readme_path = os.path.join(ROOT_DIR, "README.md")
 
     if not os.path.exists(readme_path):
         print(f"README not found at {readme_path}")
@@ -338,7 +365,7 @@ def update_readme(rerun_days=None, command="python update_benchmarks.py --all"):
         if not web_title:
             web_title = f"Day {day_id}"
 
-        display_title = f"[{web_title}](https://adventofcode.com/2025/day/{day_num})"
+        display_title = f"[{web_title}](https://adventofcode.com/{YEAR}/day/{day_num})"
 
         # Run Benchmarks
         py_times = run_python(os.path.join(days_dir, item))
@@ -350,8 +377,8 @@ def update_readme(rerun_days=None, command="python update_benchmarks.py --all"):
         print(f"  Rust:   {rs_cell_text}")
 
         # Construct new row content
-        py_link = f"[Solution](2025/days/day{day_id}/solution.py)"
-        rs_link = f"[Solution](2025/days/day{day_id}/src/lib.rs)"
+        py_link = f"[Solution]({YEAR}/days/day{day_id}/solution.py)"
+        rs_link = f"[Solution]({YEAR}/days/day{day_id}/src/lib.rs)"
 
         py_col = f"{py_link} <br> {py_cell_text}"
         rs_col = f"{rs_link} <br> {rs_cell_text}"
@@ -405,7 +432,7 @@ def update_readme(rerun_days=None, command="python update_benchmarks.py --all"):
 def main():
     """Parses arguments and updates the README."""
     parser = argparse.ArgumentParser(
-        description="Benchmark the 2025 solutions and update the README table."
+        description="Benchmark the latest year's solutions and update the README table."
     )
     parser.add_argument(
         "days", nargs="*", type=int, help="days to re-benchmark (new days always run)"
@@ -420,6 +447,7 @@ def main():
     except AttributeError:
         pass
 
+    load_env()
     rerun = range(1, 26) if args.all else args.days
     command = "python update_benchmarks.py " + (
         "--all" if args.all else " ".join(map(str, args.days))
