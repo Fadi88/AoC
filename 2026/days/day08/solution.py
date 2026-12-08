@@ -3,7 +3,9 @@ Advent of Code 2026 - Day 8
 """
 
 import functools
+import math
 import os
+import re
 import time
 
 # pylint: disable=fixme
@@ -42,18 +44,48 @@ def read_input() -> str:
         return f.read().strip()
 
 
+def parse(data: str) -> tuple[str, int, int]:
+    """Parse input."""
+    seed = re.search(r"Seed: (\w+)", data)[1]
+    start = int(re.search(r"Password start: (\d+)", data)[1])
+    length = int(re.search(r"Password length: (\d+)", data)[1])
+    return seed, start, length
+
+
+def letter(seed: str, p: int) -> str:
+    """Get letter."""
+    while p >= len(seed):
+        q = p - len(seed)
+        k = (math.isqrt(8 * q + 1) - 1) // 2
+        p = 2 * k - (q - k * (k + 1) // 2)
+    return seed[p]
+
+
 @timer
-def part_1(data: str) -> int:
+def part_1(data: str) -> str:
     """Calculate the solution for Part 1."""
-    # TODO: Solve Part 1
-    return len(data)
+    seed, start, length = parse(data)
+    s = list(seed)
+    n = 1
+    while len(s) < start + length - 1:
+        s.extend(reversed(s[n - 1 : 2 * n - 1]))
+        n += 1
+    return "".join(s[start - 1 : start - 1 + length])
 
 
 @timer
-def part_2(data: str) -> int:
+def part_2(data: str) -> str:
     """Calculate the solution for Part 2."""
-    # TODO: Solve Part 2
-    return len(data)
+    # Every letter past the seed is a copy of an earlier one, so trace p back:
+    # 1. After k steps the length is S + 1 + 2 + ... + k = S + k(k+1)/2.
+    # 2. Let q = p - S. The last finished step is the largest k with k(k+1)/2 <= q.
+    #    Solving k^2 + k - 2q <= 0 gives k = (isqrt(8q + 1) - 1) // 2.
+    # 3. p sits in step k+1's block at offset = q - k(k+1)/2.
+    # 4. Step k+1 copied positions k..2k reversed, so p came from 2k - offset.
+    # 5. Repeat until p < S, then return seed[p].
+    seed, start, length = parse(data)
+    start += 100000000000000
+    return "".join(letter(seed, p) for p in range(start - 1, start - 1 + length))
 
 
 def main():
