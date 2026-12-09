@@ -58,6 +58,35 @@ FITS = {
 }
 
 
+def cut(dom: dict) -> list | None:
+    """Cut loops."""
+    adj = {
+        q: [q + d for d in DIRS if not [s for s in dom[q] if d not in CONN[s]]]
+        for q in dom
+    }
+    todo, seen = [], set()
+    for a in dom:
+        if len(adj[a]) != 1 or a in seen:
+            continue
+        prev, b, path = a, adj[a][0], {a}
+        while len(adj[b]) == 2:
+            path.add(b)
+            prev, b = b, [q for q in adj[b] if q != prev][0]
+        seen |= path | {b}
+        if b - a in DIRS and len(path) + 1 < len(dom):
+            dom[a] = {s for s in dom[a] if b - a not in CONN[s]}
+            dom[b] = {s for s in dom[b] if a - b not in CONN[s]}
+            todo.extend([q + d for q in (a, b) for d in DIRS if q + d in dom])
+    ring = [q for q in dom if len(adj[q]) == 2 and q not in seen]
+    if ring:
+        prev, b, size = ring[0], adj[ring[0]][0], 1
+        while b != ring[0]:
+            prev, b, size = b, [q for q in adj[b] if q != prev][0], size + 1
+        if size != len(dom):
+            return None
+    return todo
+
+
 def fill(dom: dict, todo: list, loop: bool) -> dict | None:
     """Fill shapes."""
     dom = {p: set(v) for p, v in dom.items()}
@@ -73,36 +102,10 @@ def fill(dom: dict, todo: list, loop: bool) -> dict | None:
         if keep != dom[p]:
             dom[p] = keep
             todo.extend([p + d for d in DIRS if p + d in dom])
-        if todo or not loop:
-            continue
-        adj = {
-            q: [q + d for d in DIRS if not [s for s in dom[q] if d not in CONN[s]]]
-            for q in dom
-        }
-        seen = set()
-        for a in dom:
-            if len(adj[a]) != 1 or a in seen:
-                continue
-            prev, b, path = a, adj[a][0], {a}
-            while len(adj[b]) == 2:
-                path.add(b)
-                prev, b = b, [q for q in adj[b] if q != prev][0]
-            seen |= path | {b}
-            if b - a in DIRS and len(path) + 1 < len(dom):
-                dom[a] = {s for s in dom[a] if b - a not in CONN[s]}
-                dom[b] = {s for s in dom[b] if a - b not in CONN[s]}
-                todo.extend([q + d for q in (a, b) for d in DIRS if q + d in dom])
-        ring = [q for q in dom if len(adj[q]) == 2 and q not in seen]
-        if ring:
-            prev, b, size = ring[0], adj[ring[0]][0], 1
-            while b != ring[0]:
-                prev, b, size = b, [q for q in adj[b] if q != prev][0], size + 1
-            if size != len(dom):
-                return None
-    if not loop:
-        return dom
+        if not todo and loop and (todo := cut(dom)) is None:
+            return None
     open_cells = [p for p in dom if len(dom[p]) > 1]
-    if not open_cells:
+    if not loop or not open_cells:
         return dom
     p = min(open_cells, key=lambda q: len(dom[q]))
     for s in sorted(dom[p]):
@@ -120,13 +123,11 @@ def solve(data: str, loop: bool) -> int:
         if ch != "#"
     }
     dom = fill(dom, list(dom), loop)
-    return sum(
-        [
-            SHAPES[min(v)][0] * (1 + int(p.imag) + 1000 * int(p.real))
-            for p, v in dom.items()
-            if len(v) == 1
-        ]
-    )
+    total = 0
+    for p, v in dom.items():
+        if len(v) == 1:
+            total += SHAPES[min(v)][0] * (1 + int(p.imag) + 1000 * int(p.real))
+    return total
 
 
 @timer
