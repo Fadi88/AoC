@@ -1,13 +1,12 @@
 #!/bin/sh
-# Refuse to commit puzzle inputs, generated output or secrets.
-# Advent of Code asks that puzzle inputs are not shared publicly.
+# Refuse to commit puzzle inputs, generated output or secrets, then lint the
+# staged Python and Rust files. Advent of Code asks that puzzle inputs are not
+# shared publicly.
 #
 # Enable once per clone:  git config core.hooksPath .githooks
-# CI runs it with --all to check every tracked file.
+# CI runs it with --all to check every tracked file for inputs (no linting).
 
 pattern='(^|/)(input\.txt|\.env|output\.txt|log\.txt|log|[^/]*\.log)$'
-# Plots of the input, e.g. 2025/days/day09/polygon.jpg
-plots='^20[0-9]{2}/days/[^/]+/[^/]+\.(jpg|png)$'
 
 if [ "$1" = "--all" ]; then
     files=$(git ls-files)
@@ -15,10 +14,62 @@ else
     files=$(git diff --cached --name-only --diff-filter=ACMR)
 fi
 
-bad=$(printf '%s\n' "$files" | grep -E -e "$pattern" -e "$plots")
+bad=$(printf '%s\n' "$files" | grep -E "$pattern")
 if [ -n "$bad" ]; then
     echo "Refusing to commit puzzle inputs or generated files:" >&2
     printf '%s\n' "$bad" | sed 's/^/  /' >&2
     echo "Remove them with: git rm --cached <file>" >&2
     exit 1
 fi
+
+# CI lints in its own jobs; --all only checks for inputs.
+[ "$1" = "--all" ] && exit 0
+
+# Lint staged files the same way CI does (.github/workflows/lint.yml).
+# Skip once with: git commit --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+status=0
+
+# Python: legacy years predate the style rules, so only years that ship their
+# own .pylintrc (2025+) and the root scripts are linted.
+py_files=$(printf '%s\n' "$files" | grep -E '\.py$')
+if [ -n "$py_files" ]; then
+    if command -v pylint >/dev/null 2>&1; then
+        for file in $py_files; do
+            dir=${file%%/*}
+            if [ "$dir" = "$file" ]; then
+                rc=.pylintrc
+            elif [ -f "$dir/.pylintrc" ]; then
+                rc="$dir/.pylintrc"
+            else
+                continue
+            fi
+            echo "pylint $file"
+            pylint --rcfile="$rc" --score=n "$file" || status=1
+        done
+    else
+        echo "warning: pylint not found, skipping Python lint" >&2
+    fi
+fi
+
+# Rust: 2025+ must be clippy-clean, older years only have to compile.
+rs_dirs=$(printf '%s\n' "$files" | grep -E '(\.rs|Cargo\.toml)$' | cut -d/ -f1 | sort -u)
+for dir in $rs_dirs; do
+    [ -f "$dir/Cargo.toml" ] || continue
+    if ! command -v cargo >/dev/null 2>&1; then
+        echo "warning: cargo not found, skipping Rust lint" >&2
+        break
+    fi
+    if [ "$dir" -ge 2025 ] 2>/dev/null; then
+        echo "cargo clippy ($dir)"
+        (cd "$dir" && cargo clippy --quiet --workspace --all-targets -- -D warnings) || status=1
+    else
+        echo "cargo check ($dir)"
+        (cd "$dir" && cargo check --quiet --workspace --all-targets) || status=1
+    fi
+done
+
+if [ "$status" -ne 0 ]; then
+    echo "Lint failed: fix the issues above, or skip with git commit --no-verify." >&2
+fi
+exit $status

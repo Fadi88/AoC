@@ -126,6 +126,8 @@ git config core.hooksPath .githooks
 
 CI runs the same check against every tracked file.
 
+The hook also lints the staged files the same way CI does: `pylint` for Python in the root scripts and in years with their own `.pylintrc` (2025+), `cargo clippy -D warnings` for 2025+ Rust and `cargo check` for older years. Skip it for one commit with `git commit --no-verify`.
+
 1.  Install the tool (it's also in `requirements.txt`):
     ```bash
     pip install advent-of-code-data
