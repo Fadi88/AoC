@@ -35,25 +35,63 @@ def timer(func):
     return wrapper
 
 
-def read_input() -> str:
+def read_input() -> list:
     """Read and parse the input file."""
     input_path = os.path.join(os.path.dirname(__file__), "input.txt")
+    program = []
     with open(input_path, "r", encoding="utf-8") as f:
-        return f.read().strip()
+        for line in f.read().strip().splitlines():
+            parts = line.split()
+            add = parts[2] == "acc"
+            x = int(parts[4] if add else parts[2])
+            cond, y = (parts[7], int(parts[8])) if len(parts) > 5 else (None, 0)
+            program.append((add, x, cond, y))
+    return program
+
+
+def _merge_ranges(ranges: list) -> list:
+    merged = []
+    for a, b in sorted(ranges):
+        if merged and a <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    return merged
 
 
 @timer
-def part_1(data: str) -> int:
+def part_1(data: list) -> int:
     """Calculate the solution for Part 1."""
-    # TODO: Solve Part 1
-    return len(data)
+    acc = 2026
+    for add, x, cond, y in data:
+        if cond == "<" and not acc < y or cond == ">" and not acc > y:
+            continue
+        acc = acc + x if add else x - acc
+    return acc
 
 
 @timer
-def part_2(data: str) -> int:
+def part_2(data: list) -> int:
     """Calculate the solution for Part 2."""
-    # TODO: Solve Part 2
-    return len(data)
+    bound = 10**30
+    ranges = [(2026, 2026)]
+    for add, x, cond, y in reversed(data):
+        lo_c, hi_c = -bound, bound
+        if cond == "<":
+            hi_c = y - 1
+        elif cond == ">":
+            lo_c = y + 1
+        found = []
+        for a, b in ranges:
+            pa, pb = (a - x, b - x) if add else (x - b, x - a)
+            if max(pa, lo_c) <= min(pb, hi_c):
+                found.append((max(pa, lo_c), min(pb, hi_c)))
+            if cond == "<" and max(a, y) <= b:
+                found.append((max(a, y), b))
+            if cond == ">" and a <= min(b, y):
+                found.append((a, min(b, y)))
+        ranges = _merge_ranges(found)
+    return sum(b - a + 1 for a, b in ranges)
 
 
 def main():
