@@ -19,11 +19,16 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def latest_year():
-    """Returns the newest year folder that uses the days/ workspace layout."""
+    """Returns the newest year folder that uses the days/ layout and has a day in it."""
     years = [
         int(name)
         for name in os.listdir(ROOT_DIR)
-        if name.isdigit() and os.path.isdir(os.path.join(ROOT_DIR, name, "days"))
+        if name.isdigit()
+        and os.path.isdir(os.path.join(ROOT_DIR, name, "days"))
+        and any(
+            day.startswith("day") and day[3:].isdigit()
+            for day in os.listdir(os.path.join(ROOT_DIR, name, "days"))
+        )
     ]
     return max(years)
 

@@ -30,13 +30,20 @@ Written in Python and Rust, aiming for fast, idiomatic solutions.
 
 | Day | Puzzle | Python | Rust |
 | :-: | :--- | :-: | :-: |
-| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Solution](2026/days/day01/solution.py) <br> P1: 245µs<br> P2: 120µs | [Solution](2026/days/day01/src/lib.rs) <br> P1: 67µs<br> P2: 66µs |
-| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Solution](2026/days/day02/solution.py) <br> P1: 95µs<br> P2: 199µs<br> P3: 7µs | [Solution](2026/days/day02/src/lib.rs) <br> P1: 2µs<br> P2: 4µs |
-| 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Solution](2026/days/day03/solution.py) <br> P1: 1.79ms<br> P2: 242.17ms | [Solution](2026/days/day03/src/lib.rs) <br> P1: 396µs<br> P2: 26.47ms |
-| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Solution](2026/days/day04/solution.py) <br> P1: 7.90ms<br> P2: 3.47ms | [Solution](2026/days/day04/src/lib.rs) <br> P1: 169µs<br> P2: 123µs |
-| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Solution](2026/days/day05/solution.py) <br> P1: 98µs<br> P2: 29.00ms | [Solution](2026/days/day05/src/lib.rs) <br> P1: 25µs<br> P2: 6.40ms |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Solution](2026/days/day01/solution.py) <br> P1: 191µs<br> P2: 66µs | [Solution](2026/days/day01/src/lib.rs) <br> P1: 29µs<br> P2: 29µs |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Solution](2026/days/day02/solution.py) <br> P1: 59µs<br> P2: 155µs<br> P3: 8µs | [Solution](2026/days/day02/src/lib.rs) <br> P1: 1µs<br> P2: 3µs |
+| 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Solution](2026/days/day03/solution.py) <br> P1: 732µs<br> P2: 102.18ms | [Solution](2026/days/day03/src/lib.rs) <br> P1: 276µs<br> P2: 20.26ms |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Solution](2026/days/day04/solution.py) <br> P1: 3.14ms<br> P2: 1.52ms | [Solution](2026/days/day04/src/lib.rs) <br> P1: 45µs<br> P2: 40µs |
+| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Solution](2026/days/day05/solution.py) <br> P1: 43µs<br> P2: 9.76ms | [Solution](2026/days/day05/src/lib.rs) <br> P1: 9µs<br> P2: 2.78ms |
+| 06 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [Solution](2026/days/day06/solution.py) <br> P1: 705µs<br> P2: 1.11ms | [Solution](2026/days/day06/src/lib.rs) <br> P1: 442µs<br> P2: 584µs |
+| 07 | [Lava Flows](https://adventofcode.com/2026/day/7) | [Solution](2026/days/day07/solution.py) <br> P1: 767µs<br> P2: 15.87ms | [Solution](2026/days/day07/src/lib.rs) <br> P1: 101µs<br> P2: 2.71ms |
+| 08 | [Word Pass](https://adventofcode.com/2026/day/8) | [Solution](2026/days/day08/solution.py) <br> P1: 152µs<br> P2: 23µs | [Solution](2026/days/day08/src/lib.rs) <br> P1: 1µs<br> P2: 1µs |
+| 09 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | [Solution](2026/days/day09/solution.py) <br> P1: 125.23ms<br> P2: 214.83ms | [Solution](2026/days/day09/src/lib.rs) <br> P1: 1.17ms<br> P2: 2.06ms |
+| 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [Solution](2026/days/day10/solution.py) <br> P1: 976µs<br> P2: 847.56ms | [Solution](2026/days/day10/src/lib.rs) <br> P1: 36µs<br> P2: 91.76ms |
+| 11 | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | [Solution](2026/days/day11/solution.py) <br> P1: 12µs<br> P2: 137.57ms | [Solution](2026/days/day11/src/lib.rs) <br> P1: 19µs<br> P2: 5.67ms |
+| 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | [Solution](2026/days/day12/solution.py) <br> P1: 681.13ms | [Solution](2026/days/day12/src/lib.rs) <br> P1: 36.68ms |
 
-<!-- benchmark-env --> _Measured 2026-12-06 on 13th Gen Intel(R) Core(TM) i9-13900K, Windows 10.0.29716. Python 3.11.9: median of 5 runs. rustc 1.91.1: Criterion estimate (`cargo bench --bench bench`). Reproduce with `python update_benchmarks.py --all`._
+<!-- benchmark-env --> _Measured 2026-12-12 on Apple M5, Darwin Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:06 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8142. Python 3.15.2: median of 5 runs. rustc 1.100.1: Criterion estimate (`cargo bench --bench bench`). Reproduce with `python update_benchmarks.py --all`._
 
 ## Past years
 
